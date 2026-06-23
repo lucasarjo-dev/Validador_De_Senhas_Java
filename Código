@@ -1,0 +1,51 @@
+# Código
+
+public static void main(String[] args) {
+
+    Scanner sc = new Scanner(System.in);
+
+    System.out.println("A senha deve ter no minimo 8 caracteres");
+    System.out.println("Uma letra e um numero.");
+    System.out.println("Digite uma senha: ");
+
+    String senha = sc.nextLine();
+
+    System.out.println(verificacaoSenha(senha));
+}
+
+public static boolean verificacaoSenha(String sen) {
+
+    int contLet = 0;
+    int contNum = 0;
+
+    if (sen.length() < 8) {
+        System.out.println("Senha com menos de 8 caracteres. Tente novamente.");
+    }
+
+    for (int i = 0; i < sen.length(); i++) {
+
+        char c = sen.charAt(i);
+
+        if (Character.isDigit(c)) {
+            contNum++;
+        }
+
+        if (Character.isLetter(c)) {
+            contLet++;
+        }
+    }
+
+    if (contNum < 1) {
+        System.out.println("A senha deve ter no minimo um numero.");
+    }
+
+    if (contLet < 1) {
+        System.out.println("A senha deve ter no minimo uma letra.");
+    }
+
+    if (sen.length() >= 8 && contNum >= 1 && contLet >= 1) {
+        return true;
+    } else {
+        return false;
+    }
+}
